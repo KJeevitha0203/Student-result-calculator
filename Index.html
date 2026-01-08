@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+    }
+    button {
+      background: green;
+      color: white;
+      border: none;
+      font-size: 16px;
+    }
+    h2, h3 {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Student Result Calculator</h2>
+
+    <input type="number" id="m1" placeholder="Subject 1 Marks">
+    <input type="number" id="m2" placeholder="Subject 2 Marks">
+    <input type="number" id="m3" placeholder="Subject 3 Marks">
+    <input type="number" id="m4" placeholder="Subject 4 Marks">
+    <input type="number" id="m5" placeholder="Subject 5 Marks">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    function calculate() {
+      var m1 = Number(document.getElementById("m1").value);
+      var m2 = Number(document.getElementById("m2").value);
+      var m3 = Number(document.getElementById("m3").value);
+      var m4 = Number(document.getElementById("m4").value);
+      var m5 = Number(document.getElementById("m5").value);
+
+      var total = m1 + m2 + m3 + m4 + m5;
+      var average = total / 5;
+
+      var grade = "";
+      if (average >= 90) grade = "A Grade";
+      else if (average >= 75) grade = "B Grade";
+      else if (average >= 50) grade = "C Grade";
+      else grade = "Fail";
+
+      document.getElementById("result").innerHTML =
+        "Total: " + total + "<br>Average: " + average + "<br>Grade: " + grade;
+    }
+  </script>
+</body>
+</html>
